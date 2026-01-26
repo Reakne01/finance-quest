@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Finance Quest - Finansal becerilerinizi geliştirin, para yönetimini öğrenin. Python ve Ren'Py ile geliştirildi. Windows, Linux ve Mac için ücretsiz indirin.">
+    <meta name="keywords" content="finans oyunu, para yönetimi oyunu, finance quest, eğitim oyunu, python oyun, renpy">
+    <title>Finance Quest - Para Yönetimi ve Finans Eğitim Oyunu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2332 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(90deg, #1e3a5f 0%, #2d5f3f 100%);
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #00ff88;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #b0b0b0;
+            margin-bottom: 40px;
+        }
+
+        .game-preview {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            margin: 40px auto;
+            background: linear-gradient(135deg, #1a3a2f 0%, #2a1a3f 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #00ff88;
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3);
+        }
+
+        .game-preview-text {
+            font-size: 24px;
+            color: #ffd700;
+        }
+
+        .download-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .download-section h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #ffd700;
+            margin-bottom: 40px;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #00ff88 0%, #00cc6f 100%);
+            color: #0a1628;
+            padding: 20px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            min-width: 250px;
+        }
+
+        .file-size {
+            font-size: 14px;
+            font-weight: normal;
+            opacity: 0.8;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+        }
+
+        .download-icon {
+            font-size: 40px;
+        }
+
+        .download-note {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #ffd700;
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff88;
+        }
+
+        .feature-card h3 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .reviews {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .reviews h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #ffd700;
+            margin-bottom: 50px;
+        }
+
+        .review-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            margin-bottom: 40px;
+        }
+
+        .review-form input,
+        .review-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 16px;
+        }
+
+        .review-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            color: #0a1628;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .review-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #00ff88;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .review-author {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .review-date {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .stars {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .review-form .stars span {
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .dev-credit {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 60px auto;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .dev-credit h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .dev-credit p {
+            color: #00ff88;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .dev-credit small {
+            color: #888;
+            display: block;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: #0a1628;
+            text-align: center;
+            padding: 30px;
+            margin-top: 80px;
+            border-top: 2px solid #00ff88;
+        }
+
+        footer p {
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">💰</span>
+                <span>Finance Quest</span>
+            </div>
+            <ul>
+                <li><a href="#anasayfa">Ana Sayfa</a></li>
+                <li><a href="#indir">İndir</a></li>
+                <li><a href="#ozellikler">Özellikler</a></li>
+                <li><a href="#yorumlar">Yorumlar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="anasayfa">
+    </p>
+</section>
+        <h1>Finance Quest</h1>
+        <p>Para yönetiminin inceliklerini öğren! İnteraktif hikaye ve görsel romanla finans dünyasını keşfet.</p>
+        <p style="color: #ffd700; font-size: 16px; margin-top: -20px;">
+            🐍 Python & Ren'Py Motoruyla Geliştirildi
+        </p>
+        
+        
+            
+        
+    
+
+    <section class="download-section" id="indir">
+        <h2>💾 Ücretsiz İndir</h2>
+        <div class="download-buttons">
+            <a href="downloads/FinanceQuest.zip" class="download-btn" download>
+                <div class="download-icon">🐧💻</div>
+                <div>Windows & Linux</div>
+                <small>Windows 10/11 • Ubuntu/Debian/Fedora</small>
+                <div class="file-size">💾 ZIP (Ortak Paket)</div>
+            </a>
+            <a href="downloads/FinanceQuest-Mac.zip" class="download-btn" download>
+                <div class="download-icon">🍎</div>
+                <div>macOS</div>
+                <small>macOS 11+</small>
+                <div class="file-size">💾 ZIP</div>
+            </a>
+        </div>
+        <p class="download-note">
+            ⚠️ Windows & Linux için tek paket kullanılır. macOS ayrı dağıtılır.
+        </p>
+    </section>
+
+    <section class="features" id="ozellikler">
+        <h2>✨ Oyun Özellikleri</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>📚 İnteraktif Eğitim</h3>
+                <p>Hikaye temelli görsel roman formatında para yönetimi, bütçe planlama ve finansal okuryazarlık öğren.</p>
+            </div>
+            <div class="feature-card">
+                <h3>💡 Teknik Analiz Eğitimleri</h3>
+                <p>Temel finans kavramlarından ileri seviye stratejilere kadar kapsamlı eğitim içerikleri.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎯 Karar Ağacı Sistemi</h3>
+                <p>Verdiğin kararlar hikayeyi şekillendirir. Her seçimin farklı sonuçları keşfet.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 Gerçekçi Senaryolar</h3>
+                <p>Günlük hayattan finansal durumlarda doğru kararlar almayı öğren.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎨 Görsel Roman Deneyimi</h3>
+                <p>Ren'Py motoru ile zengin görsel ve ses efektleri. Sürükleyici hikaye anlatımı.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏆 İlerleme Sistemi</h3>
+                <p>Başarılarını takip et, rozetler kazan ve finans bilgini test et.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews" id="yorumlar">
+        <h2>💬 Kullanıcı Yorumları</h2>
+        
+        <div class="review-form">
+            <h3 style="color: #00ff88; margin-bottom: 20px;">Yorumunuzu Paylaşın</h3>
+            <input type="text" id="reviewName" placeholder="Adınız" required>
+            <div class="stars">
+                <span onclick="setRating(1)">⭐</span>
+                <span onclick="setRating(2)">⭐</span>
+                <span onclick="setRating(3)">⭐</span>
+                <span onclick="setRating(4)">⭐</span>
+                <span onclick="setRating(5)">⭐</span>
+            </div>
+            <textarea id="reviewText" placeholder="Oyun hakkındaki düşünceleriniz..." required></textarea>
+            <button class="submit-btn" onclick="submitReview()">Yorum Gönder</button>
+        </div>
+
+        <div class="reviews-list" id="reviewsList">
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="review-author">Ahmet Y.</span>
+                    <span class="review-date">12 Ocak 2026</span>
+                </div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>Muhteşem bir oyun! Hikayesi gerçekten sürükleyici ve para yönetimi konusunda çok şey öğrendim. Ren'Py motoru mükemmel çalışıyor.</p>
+            </div>
+
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="review-author">Zeynep K.</span>
+                    <span class="review-date">10 Ocak 2026</span>
+                </div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>Görsel roman tarzı finans öğretimi harika bir fikir! Karakterler ve hikaye çok güzel yazılmış.</p>
+            </div>
+
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="review-author">Mehmet S.</span>
+                    <span class="review-date">8 Ocak 2026</span>
+                </div>
+                <div class="stars">⭐⭐⭐⭐</div>
+                <p>Bütçe yönetimi konusunda çok faydalı. Sadece biraz daha uzun olabilirdi ama çok eğlenceli!</p>
+            </div>
+        </div>
+
+        <div class="dev-credit">
+            <h3>🎮 Oyun Yapımcıları</h3>
+            <p>Şüheda Cırrık</p>
+            <p>Ceylin Feyza Temel</p>
+            <p>Erva Naz Karabulut</p>
+            <p>Rüzgar Kıvanç Demir</p>
+            <p>Reyhan Rana Akgedik</p>
+            <small>Python & Ren'Py ile geliştirilmiştir</small>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Finance Quest. Tüm hakları saklıdır.</p>
+        <p>Bu bir finans eğitim oyunudur. Gerçek yatırım tavsiyesi değildir.</p>
+    </footer>
+
+    <script>
+        let selectedRating = 5;
+
+        function setRating(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('.review-form .stars span');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.style.opacity = '1';
+                } else {
+                    star.style.opacity = '0.3';
+                }
+            });
+        }
+
+        function submitReview() {
+            const name = document.getElementById('reviewName').value;
+            const text = document.getElementById('reviewText').value;
+
+            if (!name || !text) {
+                alert('Lütfen tüm alanları doldurun!');
+                return;
+            }
+
+            const reviewsList = document.getElementById('reviewsList');
+            const today = new Date();
+            const dateStr = today.getDate() + ' ' + 
+                ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 
+                 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'][today.getMonth()] 
+                + ' ' + today.getFullYear();
+
+            const newReview = document.createElement('div');
+            newReview.className = 'review-item';
+            newReview.innerHTML = `
+                <div class="review-header">
+                    <span class="review-author">${name}</span>
+                    <span class="review-date">${dateStr}</span>
+                </div>
+                <div class="stars">${'⭐'.repeat(selectedRating)}</div>
+                <p>${text}</p>
+            `;
+
+            reviewsList.insertBefore(newReview, reviewsList.firstChild);
+
+            document.getElementById('reviewName').value = '';
+            document.getElementById('reviewText').value = '';
+            setRating(5);
+
+            alert('Yorumunuz başarıyla eklendi!');
+        }
+
+        setRating(5);
+    </script>
+</body>
+</html>
